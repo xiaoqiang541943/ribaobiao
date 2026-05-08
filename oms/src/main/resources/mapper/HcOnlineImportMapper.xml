@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse.course.mapper.HcOnlineImportMapper">
+  <resultMap id="BatchResultMap" type="com.warehouse.course.entity.HcOnlineImportBatch">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="import_no" jdbcType="VARCHAR" property="importNo" />
+    <result column="source_type" jdbcType="VARCHAR" property="sourceType" />
+    <result column="import_date" jdbcType="TIMESTAMP" property="importDate" />
+    <result column="imported_by" jdbcType="BIGINT" property="importedBy" />
+    <result column="imported_by_name" jdbcType="VARCHAR" property="importedByName" />
+    <result column="total_count" jdbcType="INTEGER" property="totalCount" />
+    <result column="status" jdbcType="VARCHAR" property="status" />
+    <result column="remark" jdbcType="VARCHAR" property="remark" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+  </resultMap>
+
+  <resultMap id="DateStatResultMap" type="com.warehouse.course.entity.HcOnlineImportDateStat">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="batch_id" jdbcType="BIGINT" property="batchId" />
+    <result column="import_no" jdbcType="VARCHAR" property="importNo" />
+    <result column="source_type" jdbcType="VARCHAR" property="sourceType" />
+    <result column="online_date" jdbcType="DATE" property="onlineDate" />
+    <result column="total_count" jdbcType="INTEGER" property="totalCount" />
+    <result column="previous_batch_id" jdbcType="BIGINT" property="previousBatchId" />
+    <result column="previous_total_count" jdbcType="INTEGER" property="previousTotalCount" />
+    <result column="is_current" jdbcType="INTEGER" property="isCurrent" />
+    <result column="check_status" jdbcType="VARCHAR" property="checkStatus" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+  </resultMap>
+
+  <resultMap id="DetailResultMap" type="com.warehouse.course.entity.HcOnlineImportDetail">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="batch_id" jdbcType="BIGINT" property="batchId" />
+    <result column="import_no" jdbcType="VARCHAR" property="importNo" />
+    <result column="source_type" jdbcType="VARCHAR" property="sourceType" />
+    <result column="import_date" jdbcType="TIMESTAMP" property="importDate" />
+    <result column="imported_by_name" jdbcType="VARCHAR" property="importedByName" />
+    <result column="order_type" jdbcType="VARCHAR" property="orderType" />
+    <result column="customer_name" jdbcType="VARCHAR" property="customerName" />
+    <result column="factory_name" jdbcType="VARCHAR" property="factoryName" />
+    <result column="online_order_no" jdbcType="VARCHAR" property="onlineOrderNo" />
+    <result column="online_date" jdbcType="DATE" property="onlineDate" />
+    <result column="customer_model" jdbcType="VARCHAR" property="customerModel" />
+    <result column="customer_product_name" jdbcType="VARCHAR" property="customerProductName" />
+    <result column="online_qty" jdbcType="DECIMAL" property="onlineQty" />
+    <result column="row_no" jdbcType="INTEGER" property="rowNo" />
+    <result column="row_hash" jdbcType="VARCHAR" property="rowHash" />
+    <result column="raw_data" jdbcType="VARCHAR" property="rawData" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+  </resultMap>
+
+  <insert id="insertBatch" parameterType="com.warehouse.course.entity.HcOnlineImportBatch" useGeneratedKeys="true" keyProperty="id">
+    insert into hc_online_import_batch
+    (import_no, source_type, import_date, imported_by, imported_by_name, total_count, status, remark, created_at)
+    values
+    (#{importNo}, #{sourceType}, #{importDate}, #{importedBy}, #{importedByName}, #{totalCount}, #{status}, #{remark}, #{createdAt})
+  </insert>
+
+  <insert id="insertDateStat" parameterType="com.warehouse.course.entity.HcOnlineImportDateStat" useGeneratedKeys="true" keyProperty="id">
+    insert into hc_online_import_date_stat
+    (batch_id, import_no, source_type, online_date, total_count, previous_batch_id, previous_total_count, is_current, check_status, created_at)
+    values
+    (#{batchId}, #{importNo}, #{sourceType}, #{onlineDate}, #{totalCount}, #{previousBatchId}, #{previousTotalCount}, #{isCurrent}, #{checkStatus}, #{createdAt})
+  </insert>
+
+  <insert id="insertDetail" parameterType="com.warehouse.course.entity.HcOnlineImportDetail" useGeneratedKeys="true" keyProperty="id">
+    insert into hc_online_import_detail
+    (batch_id, import_no, source_type, order_type, customer_name, factory_name, online_order_no, online_date,
+     customer_model, customer_product_name, online_qty, row_no, row_hash, raw_data, created_at)
+    values
+    (#{batchId}, #{importNo}, #{sourceType}, #{orderType}, #{customerName}, #{factoryName}, #{onlineOrderNo}, #{onlineDate},
+     #{customerModel}, #{customerProductName}, #{onlineQty}, #{rowNo}, #{rowHash}, #{rawData}, #{createdAt})
+  </insert>
+
+  <insert id="insertDiff" parameterType="com.warehouse.course.entity.HcOnlineImportDiff">
+    insert into hc_online_import_diff
+    (source_type, online_date, new_batch_id, new_import_no, old_batch_id, old_import_no, diff_type, business_key,
+     old_detail_id, new_detail_id, old_order_type, new_order_type, old_customer_name, new_customer_name,
+     old_factory_name, new_factory_name, old_online_order_no, new_online_order_no, old_customer_model,
+     new_customer_model, old_customer_product_name, new_customer_product_name, old_online_qty, new_online_qty,
+     old_row_hash, new_row_hash, created_at)
+    values
+    (#{sourceType}, #{onlineDate}, #{newBatchId}, #{newImportNo}, #{oldBatchId}, #{oldImportNo}, #{diffType}, #{businessKey},
+     #{oldDetailId}, #{newDetailId}, #{oldOrderType}, #{newOrderType}, #{oldCustomerName}, #{newCustomerName},
+     #{oldFactoryName}, #{newFactoryName}, #{oldOnlineOrderNo}, #{newOnlineOrderNo}, #{oldCustomerModel},
+     #{newCustomerModel}, #{oldCustomerProductName}, #{newCustomerProductName}, #{oldOnlineQty}, #{newOnlineQty},
+     #{oldRowHash}, #{newRowHash}, now())
+  </insert>
+
+  <select id="selectCurrentDateStat" resultMap="DateStatResultMap">
+    select *
+    from hc_online_import_date_stat
+    where source_type = #{sourceType}
+      and online_date = #{onlineDate}
+      and is_current = 1
+    order by id desc
+    limit 1
+  </select>
+
+  <select id="selectCurrentDetails" resultMap="DetailResultMap">
+    <!-- 获取某客户来源、某上线日期当前有效批次的明细，用于导入差异比较。 -->
+    select d.*, b.import_date, b.imported_by_name
+    from hc_online_import_detail d
+    inner join hc_online_import_batch b
+      on d.batch_id = b.id
+    inner join hc_online_import_date_stat s
+      on d.batch_id = s.batch_id
+     and d.source_type = s.source_type
+     and d.online_date = s.online_date
+     and s.is_current = 1
+    where d.source_type = #{sourceType}
+      and d.online_date = #{onlineDate}
+  </select>
+
+  <update id="updateCurrentDateStatInvalid">
+    update hc_online_import_date_stat
+    set is_current = 0
+    where source_type = #{sourceType}
+      and online_date = #{onlineDate}
+      and is_current = 1
+  </update>
+
+  <sql id="Current_List_Sql">
+    <!-- 列表和导出只查询当前有效批次，历史批次保留但不默认透出。 -->
+    select d.*, b.import_date, b.imported_by_name
+    from hc_online_import_detail d
+    inner join hc_online_import_batch b
+      on d.batch_id = b.id
+    inner join hc_online_import_date_stat s
+      on d.batch_id = s.batch_id
+     and d.source_type = s.source_type
+     and d.online_date = s.online_date
+     and s.is_current = 1
+    where 1 = 1
+    <if test="sourceType != null and sourceType != ''"> and d.source_type = #{sourceType} </if>
+    <if test="orderType != null and orderType != ''"> and d.order_type like CONCAT('%',#{orderType},'%') </if>
+    <if test="customerName != null and customerName != ''"> and d.customer_name like CONCAT('%',#{customerName},'%') </if>
+    <if test="factoryName != null and factoryName != ''"> and d.factory_name like CONCAT('%',#{factoryName},'%') </if>
+    <if test="onlineOrderNo != null and onlineOrderNo != ''"> and d.online_order_no like CONCAT('%',#{onlineOrderNo},'%') </if>
+    <if test="customerModel != null and customerModel != ''"> and d.customer_model like CONCAT('%',#{customerModel},'%') </if>
+    <if test="customerProductName != null and customerProductName != ''"> and d.customer_product_name like CONCAT('%',#{customerProductName},'%') </if>
+    <if test="onlineDate != null and onlineDate != ''"> and d.online_date = #{onlineDate} </if>
+    <if test="startDate != null and startDate != ''"> and d.online_date &gt;= #{startDate} </if>
+    <if test="endDate != null and endDate != ''"> and d.online_date &lt;= #{endDate} </if>
+  </sql>
+
+  <select id="getOnlineImportPageList" parameterType="java.util.Map" resultMap="DetailResultMap">
+    <include refid="Current_List_Sql" />
+    order by d.online_date desc, d.id desc
+  </select>
+
+  <select id="exportOnlineImportList" parameterType="java.util.Map" resultMap="DetailResultMap">
+    <include refid="Current_List_Sql" />
+    order by d.online_date desc, d.id desc
+  </select>
+
+  <select id="getOnlineImportPerspectiveData" parameterType="java.util.Map" resultType="java.util.Map">
+    <!-- 基于上线日期统计表生成透视表数据，避免直接扫描明细大表。 -->
+    select date_format(b.import_date, '%Y-%m-%d') as importDate,
+           date_format(s.online_date, '%Y-%m-%d') as onlineDate,
+           sum(s.total_count) as totalCount
+    from hc_online_import_date_stat s
+    inner join hc_online_import_batch b on s.batch_id = b.id
+    where s.check_status = 'PASS'
+    <if test="sourceType != null and sourceType != ''"> and s.source_type = #{sourceType} </if>
+    <if test="isCurrent != null and isCurrent != ''"> and s.is_current = #{isCurrent} </if>
+    <if test="importDate != null and importDate != ''"> and date(b.import_date) = #{importDate} </if>
+    <if test="startDate != null and startDate != ''"> and date(b.import_date) &gt;= #{startDate} </if>
+    <if test="endDate != null and endDate != ''"> and date(b.import_date) &lt;= #{endDate} </if>
+    <if test="onlineDate != null and onlineDate != ''"> and s.online_date = #{onlineDate} </if>
+    <if test="onlineStartDate != null and onlineStartDate != ''"> and s.online_date &gt;= #{onlineStartDate} </if>
+    <if test="onlineEndDate != null and onlineEndDate != ''"> and s.online_date &lt;= #{onlineEndDate} </if>
+    group by date_format(b.import_date, '%Y-%m-%d'), date_format(s.online_date, '%Y-%m-%d')
+    order by importDate, onlineDate
+  </select>
+</mapper>
