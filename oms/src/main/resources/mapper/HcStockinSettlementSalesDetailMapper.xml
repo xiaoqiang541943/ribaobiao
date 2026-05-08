@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.warehouse.course.mapper.HcStockinSettlementSalesDetailMapper">
+  <resultMap id="BaseResultMap" type="com.warehouse.course.entity.HcStockinSettlementSalesDetail">
+    <id column="id" jdbcType="BIGINT" property="id" />
+    <result column="daily_report_id" jdbcType="BIGINT" property="dailyReportId" />
+    <result column="settlement_method" jdbcType="VARCHAR" property="settlementMethod" />
+    <result column="order_type" jdbcType="VARCHAR" property="orderType" />
+    <result column="customer_name" jdbcType="VARCHAR" property="customerName" />
+    <result column="factory_name" jdbcType="VARCHAR" property="factoryName" />
+    <result column="business_date" jdbcType="DATE" property="businessDate" />
+    <result column="business_no" jdbcType="VARCHAR" property="businessNo" />
+    <result column="customer_model" jdbcType="VARCHAR" property="customerModel" />
+    <result column="customer_product_name" jdbcType="VARCHAR" property="customerProductName" />
+    <result column="business_qty" jdbcType="DECIMAL" property="businessQty" />
+    <result column="converted_qty" jdbcType="DECIMAL" property="convertedQty" />
+    <result column="unit_price" jdbcType="DECIMAL" property="unitPrice" />
+    <result column="amount" jdbcType="DECIMAL" property="amount" />
+    <result column="product_type" jdbcType="VARCHAR" property="productType" />
+    <result column="daily_product_category" jdbcType="VARCHAR" property="dailyProductCategory" />
+    <result column="business_type" jdbcType="VARCHAR" property="businessType" />
+    <result column="source_detail_id" jdbcType="VARCHAR" property="sourceDetailId" />
+    <result column="price_source" jdbcType="VARCHAR" property="priceSource" />
+    <result column="created_at" jdbcType="TIMESTAMP" property="createdAt" />
+    <result column="updated_at" jdbcType="TIMESTAMP" property="updatedAt" />
+  </resultMap>
+
+  <sql id="Base_Column_List">
+    id, daily_report_id, settlement_method, order_type, customer_name, factory_name, business_date,
+    business_no, customer_model, customer_product_name, business_qty, converted_qty, unit_price,
+    amount, product_type, daily_product_category, business_type, source_detail_id, price_source,
+    created_at, updated_at
+  </sql>
+
+  <sql id="Query_Condition">
+    from hc_stockin_settlement_sales_detail
+    where 1 = 1
+    <if test="id != null and id != ''"> and id = #{id} </if>
+    <if test="dailyReportId != null and dailyReportId != ''"> and daily_report_id = #{dailyReportId} </if>
+    <if test="settlementMethod != null and settlementMethod != ''"> and settlement_method = #{settlementMethod} </if>
+    <if test="orderType != null and orderType != ''"> and order_type like CONCAT('%', #{orderType}, '%') </if>
+    <if test="customerName != null and customerName != ''"> and customer_name like CONCAT('%', #{customerName}, '%') </if>
+    <if test="factoryName != null and factoryName != ''"> and factory_name like CONCAT('%', #{factoryName}, '%') </if>
+    <if test="businessDate != null and businessDate != ''"> and business_date = #{businessDate} </if>
+    <if test="startDate != null and startDate != ''"> and business_date &gt;= #{startDate} </if>
+    <if test="endDate != null and endDate != ''"> and business_date &lt;= #{endDate} </if>
+    <if test="businessNo != null and businessNo != ''"> and business_no like CONCAT('%', #{businessNo}, '%') </if>
+    <if test="customerModel != null and customerModel != ''"> and customer_model like CONCAT('%', #{customerModel}, '%') </if>
+    <if test="customerProductName != null and customerProductName != ''"> and customer_product_name like CONCAT('%', #{customerProductName}, '%') </if>
+    <if test="minBusinessQty != null and minBusinessQty != ''"> and business_qty &gt;= #{minBusinessQty} </if>
+    <if test="maxBusinessQty != null and maxBusinessQty != ''"> and business_qty &lt;= #{maxBusinessQty} </if>
+    <if test="minConvertedQty != null and minConvertedQty != ''"> and converted_qty &gt;= #{minConvertedQty} </if>
+    <if test="maxConvertedQty != null and maxConvertedQty != ''"> and converted_qty &lt;= #{maxConvertedQty} </if>
+    <if test="minUnitPrice != null and minUnitPrice != ''"> and unit_price &gt;= #{minUnitPrice} </if>
+    <if test="maxUnitPrice != null and maxUnitPrice != ''"> and unit_price &lt;= #{maxUnitPrice} </if>
+    <if test="minAmount != null and minAmount != ''"> and amount &gt;= #{minAmount} </if>
+    <if test="maxAmount != null and maxAmount != ''"> and amount &lt;= #{maxAmount} </if>
+    <if test="productType != null and productType != ''"> and product_type like CONCAT('%', #{productType}, '%') </if>
+    <if test="dailyProductCategory != null and dailyProductCategory != ''"> and daily_product_category = #{dailyProductCategory} </if>
+    <if test="businessType != null and businessType != ''"> and business_type = #{businessType} </if>
+    <if test="sourceDetailId != null and sourceDetailId != ''"> and source_detail_id = #{sourceDetailId} </if>
+    <if test="priceSource != null and priceSource != ''"> and price_source like CONCAT('%', #{priceSource}, '%') </if>
+    <if test="createdStartDate != null and createdStartDate != ''"> and created_at &gt;= #{createdStartDate} </if>
+    <if test="createdEndDate != null and createdEndDate != ''"> and created_at &lt;= #{createdEndDate} </if>
+  </sql>
+
+  <select id="getPageList" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    <include refid="Query_Condition" />
+    order by business_date desc, id desc
+  </select>
+
+  <select id="exportList" parameterType="java.util.Map" resultMap="BaseResultMap">
+    select <include refid="Base_Column_List" />
+    <include refid="Query_Condition" />
+    order by business_date desc, id desc
+  </select>
+</mapper>
